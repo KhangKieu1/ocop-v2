@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo eMagazine Full-bleed Cover — Cổng Thông tin Điện tử OCOP Việt Nam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #012d1d;
+      --color-primary-container: #1b4332;
+      --color-accent: #c89b3c;
+      --color-accent-light: #e9c176;
+      --color-surface: #f8f5ee;
+      --color-surface-low: #f3eee3;
+      --color-surface-card: #ffffff;
+      --color-border: #dfd6c5;
+      --color-text: #171d1a;
+      --color-text-muted: #4b5851;
+      --font-serif: 'Noto Serif', Georgia, serif;
+      --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --reader-font-size: 1.125rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--color-surface);
+      color: var(--color-text);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .reading-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+      width: 0%;
+      z-index: 1000;
+      transition: width 0.1s ease-out;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      height: 54px;
+      background: rgba(1, 45, 29, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(200, 155, 60, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      color: #ffffff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-badge {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--color-accent-light);
+      font-weight: 600;
+    }
+
+    .demo-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 155, 60, 0.4);
+    }
+
+    .demo-switcher-label {
+      font-size: 0.72rem;
+      color: #d7e3dc;
+      padding-left: 0.65rem;
+      padding-right: 0.25rem;
+      font-weight: 500;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #d7e3dc;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--color-accent);
+      color: #012d1d;
+      box-shadow: 0 2px 8px rgba(200, 155, 60, 0.35);
+    }
+
+    .hero-wrapper.mode-fullbleed {
+      position: relative;
+      width: 100vw;
+      min-height: 86vh;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      background-color: var(--color-primary);
+      color: #ffffff;
+    }
+
+    .hero-wrapper.mode-fullbleed .hero-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.02);
+      transition: transform 0.8s ease;
+    }
+
+    .hero-wrapper.mode-fullbleed .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(1, 45, 29, 0.30) 0%,
+          rgba(1, 45, 29, 0.55) 45%,
+          rgba(1, 32, 20, 0.94) 88%,
+          rgba(1, 28, 18, 0.98) 100%
+        );
+    }
+
+    .hero-wrapper.mode-fullbleed .hero-editorial-frame {
+      position: absolute;
+      inset: 1.5rem;
+      border: 1px solid rgba(233, 193, 118, 0.28);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-wrapper.mode-fullbleed .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 980px;
+      width: 100%;
+      padding: 4rem 2rem 3.75rem;
+      text-align: center;
+    }
+
+    .hero-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge-issue {
+      background: rgba(200, 155, 60, 0.22);
+      border: 1px solid var(--color-accent);
+      color: var(--color-accent-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .badge-province {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      text-wrap: balance;
+    }
+
+    .hero-wrapper.mode-fullbleed .hero-title {
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-rule {
+      width: 88px;
+      height: 2px;
+      background: var(--color-accent);
+      margin: 0 auto 1.35rem;
+    }
+
+    .hero-sapo {
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+      line-height: 1.65;
+      max-width: 780px;
+      margin: 0 auto 1.75rem;
+      font-style: italic;
+    }
+
+    .hero-wrapper.mode-fullbleed .hero-sapo {
+      color: rgba(248, 245, 238, 0.92);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      font-size: 0.84rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .hero-wrapper.mode-fullbleed .hero-meta {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.75rem;
+      color: var(--color-accent-light);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .hero-wrapper.mode-contained {
+      max-width: 960px;
+      margin: 2.5rem auto 0;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 1.5rem;
+    }
+
+    .hero-wrapper.mode-contained .hero-editorial-frame,
+    .hero-wrapper.mode-contained .hero-overlay,
+    .hero-wrapper.mode-contained .scroll-cue {
+      display: none;
+    }
+
+    .hero-wrapper.mode-contained .hero-bg-image {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--color-border);
+      box-shadow: 0 12px 32px rgba(1, 45, 29, 0.08);
+    }
+
+    .hero-wrapper.mode-contained .hero-content {
+      text-align: left;
+    }
+
+    .hero-wrapper.mode-contained .hero-badges {
+      justify-content: flex-start;
+    }
+
+    .hero-wrapper.mode-contained .badge-issue {
+      background: var(--color-primary);
+      color: var(--color-accent-light);
+    }
+
+    .hero-wrapper.mode-contained .badge-province {
+      background: #e8efea;
+      color: var(--color-primary);
+      border-color: #c5d6cb;
+    }
+
+    .hero-wrapper.mode-contained .hero-title {
+      color: var(--color-primary);
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+    }
+
+    .hero-wrapper.mode-contained .hero-rule {
+      margin: 0 0 1rem 0;
+    }
+
+    .hero-wrapper.mode-contained .hero-sapo {
+      color: var(--color-text-muted);
+      margin: 0 0 1.25rem 0;
+      background: var(--color-surface-card);
+      padding: 1.15rem 1.35rem;
+      border-left: 4px solid var(--color-accent);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .hero-wrapper.mode-contained .hero-meta {
+      justify-content: flex-start;
+      margin: 0;
+      border-top-color: var(--color-border);
+      color: var(--color-text-muted);
+    }
+
+    .article-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 740px);
+      gap: 3.5rem;
+      justify-content: center;
+      align-items: start;
+    }
+
+    .sticky-sidebar {
+      position: sticky;
+      top: 82px;
+      background: var(--color-surface-low);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .toc-heading {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--color-primary);
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .toc-link {
+      display: block;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      padding: 0.45rem 0.65rem;
+      border-left: 2px solid transparent;
+      border-radius: 0 6px 6px 0;
+      transition: all 0.2s ease;
+    }
+
+    .toc-link:hover {
+      color: var(--color-primary);
+      background: rgba(1, 45, 29, 0.04);
+    }
+
+    .toc-link.active {
+      color: var(--color-primary);
+      font-weight: 600;
+      border-left-color: var(--color-accent);
+      background: rgba(200, 155, 60, 0.12);
+    }
+
+    .reader-controls {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .reader-controls-label {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .font-btns {
+      display: inline-flex;
+      gap: 0.25rem;
+      background: #ffffff;
+      padding: 0.2rem;
+      border-radius: 6px;
+      border: 1px solid var(--color-border);
+    }
+
+    .font-btn {
+      border: none;
+      background: transparent;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .font-btn.active {
+      background: var(--color-primary);
+      color: #ffffff;
+    }
+
+    .article-body {
+      font-size: var(--reader-font-size);
+      color: var(--color-text);
+    }
+
+    .article-body p {
+      margin-bottom: 1.45rem;
+      line-height: 1.85;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-family: var(--font-serif);
+      font-size: 4.1rem;
+      line-height: 0.82;
+      padding-top: 4px;
+      padding-right: 12px;
+      padding-bottom: 4px;
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    .article-body h2 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      color: var(--color-primary);
+      margin: 2.5rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--color-border);
+      scroll-margin-top: 84px;
+    }
+
+    .pull-quote {
+      margin: 2.25rem 0;
+      padding: 1.75rem 2rem;
+      background: var(--color-surface-low);
+      border-top: 2px solid var(--color-accent);
+      border-bottom: 2px solid var(--color-accent);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--color-primary);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .pull-quote cite {
+      display: block;
+      margin-top: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-style: normal;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-text-muted);
+    }
+
+    .inline-figure {
+      margin: 2rem 0;
+      background: #ffffff;
+      padding: 0.75rem;
+      border-radius: 12px;
+      border: 1px solid var(--color-border);
+    }
+
+    .inline-figure img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .inline-figure figcaption {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      text-align: center;
+      margin-top: 0.65rem;
+      font-style: italic;
+    }
+
+    @media (max-width: 960px) {
+      .article-shell {
+        grid-template-columns: 1fr;
+      }
+      .sticky-sidebar {
+        position: static;
+      }
+      .site-header {
+        padding: 0 1rem;
+      }
+      .brand-sub {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reading-progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <a href="#" class="brand">
+      <span class="brand-badge">OCOP VIỆT NAM</span>
+      <span class="brand-divider"></span>
+      <span class="brand-sub">Chuyên san Điện tử eMagazine</span>
+    </a>
+
+    <div class="demo-switcher">
+      <span class="demo-switcher-label">Đổi chế độ bìa:</span>
+      <button class="mode-btn active" id="btnFullbleed" onclick="setCoverMode('fullbleed')">
+        1. Full-bleed (Tràn màn hình)
+      </button>
+      <button class="mode-btn" id="btnContained" onclick="setCoverMode('contained')">
+        2. Contained (Khung chuẩn Phase 1)
+      </button>
+    </div>
+  </header>
+
+  <section class="hero-wrapper mode-fullbleed" id="heroSection">
+    <img
+      src="./anh_phong_canh.webp"
+      onerror="this.onerror=null; this.src='/anh_phong_canh.webp';"
+      alt="Không gian văn hóa làng nghề gốm Chu Đậu"
+      class="hero-bg-image"
+    />
+    <div class="hero-overlay"></div>
+    <div class="hero-editorial-frame"></div>
+
+    <div class="hero-content">
+      <div class="hero-badges">
+        <span class="badge-issue">Kỳ chuyên đề eMagazine • Số 11/2026</span>
+        <span class="badge-province">Tỉnh Hải Dương • OCOP 5 Sao Quốc gia</span>
+      </div>
+
+      <h1 class="hero-title">
+        Hồn đất hóa gốm: Trầm tích văn hóa 600 năm Chu Đậu vươn ra thế giới
+      </h1>
+
+      <div class="hero-rule"></div>
+
+      <p class="hero-sapo">
+        Ký sự đi sâu vào kỹ thuật làm men tro trấu tự nhiên thuần khiết đã được công nhận kỷ lục thế giới và hành trình phục dựng dòng gốm ngự dụng lừng danh thời Lê – Mạc trở thành sản vật OCOP 5 sao.
+      </p>
+
+      <div class="hero-meta">
+        <span><strong>Tác giả:</strong> Ban Biên tập OCOP Việt Nam</span>
+        <span>•</span>
+        <span><strong>Xuất bản:</strong> 16/11/2026</span>
+        <span>•</span>
+        <span><strong>Thời lượng:</strong> 7 phút đọc</span>
+      </div>
+
+      <a href="#muc-1" class="scroll-cue">
+        ↓ Cuộn xuống để đọc chuyên đề
+      </a>
+    </div>
+  </section>
+
+  <main class="article-shell">
+    <aside class="sticky-sidebar">
+      <div class="toc-heading">
+        <span>Mục lục chuyên đề</span>
+        <span id="readPercent">0%</span>
+      </div>
+      <ul class="toc-list">
+        <li><a href="#muc-1" class="toc-link active" data-target="muc-1">1. Đánh thức dòng gốm cổ dưới lòng đại dương</a></li>
+        <li><a href="#muc-2" class="toc-link" data-target="muc-2">2. Bí quyết men tro trấu nếp cái hoa vàng</a></li>
+        <li><a href="#muc-3" class="toc-link" data-target="muc-3">3. Chuẩn hóa OCOP 5 sao & Hành trình xuất khẩu</a></li>
+      </ul>
+
+      <div class="reader-controls">
+        <span class="reader-controls-label">Cỡ chữ đọc:</span>
+        <div class="font-btns">
+          <button class="font-btn" onclick="setReaderFont('1rem', this)">A-</button>
+          <button class="font-btn active" onclick="setReaderFont('1.125rem', this)">A</button>
+          <button class="font-btn" onclick="setReaderFont('1.25rem', this)">A+</button>
+        </div>
+      </div>
+    </aside>
+
+    <article class="article-body">
+      <h2 id="muc-1">1. Đánh thức dòng gốm cổ dưới lòng đại dương</h2>
+      <p class="dropcap">
+        Bên bờ tả ngạn sông Thái Bình thuộc xã Thái Tân (huyện Nam Sách, tỉnh Hải Dương), làng nghề gốm Chu Đậu từng có thời kỳ hoàng kim rực rỡ suốt thế kỷ XIV đến thế kỷ XVII. Sau gần 400 năm thất truyền, những cổ vật trục vớt từ con tàu đắm Cù Lao Chàm đã làm chấn động giới khảo cổ quốc tế, mở đường cho cuộc phục hưng kỳ vĩ của một di sản quốc gia.
+      </p>
+      <p>
+        Mỗi chiếc bình Tỳ Bà, bình Hoa Lam hay đĩa cảnh vẽ tay tại Chu Đậu không đơn thuần là vật dụng sinh hoạt mà là một tác phẩm hội họa mang đậm triết lý nhân sinh Việt cổ: hình ảnh mục đồng chăn trâu, mái đình bến nước, hoa cúc dây và chim phượng hoàng được khắc họa mềm mại dưới lớp men ngọc trong vắt.
+      </p>
+
+      <blockquote class="pull-quote">
+        “Gốm Chu Đậu là hiện thân của văn minh lúa nước sông Hồng — xương đất sét trắng vùng Chí Linh hòa quyện cùng lớp men tro trấu nếp cái hoa vàng độc bản.”
+        <cite>— Nghệ nhân Nhân dân Làng gốm Chu Đậu</cite>
+      </blockquote>
+
+      <h2 id="muc-2">2. Bí quyết men tro trấu nếp cái hoa vàng</h2>
+      <p>
+        Điểm làm nên giá trị khác biệt giúp gốm Chu Đậu chinh phục các bảo tàng lớn tại Nhật Bản, Châu Âu và đạt chứng nhận OCOP 5 sao cấp Quốc gia chính là bài men cổ truyền. Vỏ trấu của giống lúa nếp cái hoa vàng Kinh Môn được đốt lấy tro trắng mịn, trộn cùng vôi sống và cao lanh theo tỷ lệ nghiêm ngặt trước khi nung ở nhiệt độ trên 1.250 độ C.
+      </p>
+
+      <figure class="inline-figure">
+        <img
+          src="./anh_phong_canh.webp"
+          onerror="this.onerror=null; this.src='/anh_phong_canh.webp';"
+          alt="Vùng nguyên liệu đồng bằng Bắc Bộ"
+        />
+        <figcaption>
+          Không gian làng nghề ven sông Thái Bình — nơi hội tụ nguồn đất sét trắng và nguồn nước phù sa bồi đắp cho chất gốm Chu Đậu.
+        </figcaption>
+      </figure>
+
+      <h2 id="muc-3">3. Chuẩn hóa OCOP 5 sao & Hành trình xuất khẩu</h2>
+      <p>
+        Tham gia chương trình Mỗi xã một sản phẩm (OCOP), các dòng sản phẩm gốm tâm linh, gốm trang trí cao cấp và quà tặng ngoại giao của Chu Đậu đã được chuẩn hóa toàn diện từ kiểm định hàm lượng kim loại nặng (đạt chuẩn an toàn của EU và Nhật Bản) cho tới bao bì nhận diện chỉ dẫn địa lý và tem truy xuất nguồn gốc điện tử.
+      </p>
+      <p>
+        Nhờ định dạng bài trình bày eMagazine với ảnh bìa tràn viền (Full-bleed Cover) và mục lục neo trực quan, độc giả và các đối tác thu mua quốc tế có thể cảm nhận trọn vẹn chiều sâu văn hóa của từng sản vật OCOP Việt Nam.
+      </p>
+    </article>
+  </main>
+
+  <script>
+    function setCoverMode(mode) {
+      const hero = document.getElementById('heroSection');
+      const btnFull = document.getElementById('btnFullbleed');
+      const btnCon = document.getElementById('btnContained');
+      if (mode === 'fullbleed') {
+        hero.className = 'hero-wrapper mode-fullbleed';
+        btnFull.classList.add('active');
+        btnCon.classList.remove('active');
+      } else {
+        hero.className = 'hero-wrapper mode-contained';
+        btnCon.classList.add('active');
+        btnFull.classList.remove('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setReaderFont(size, btn) {
+      document.documentElement.style.setProperty('--reader-font-size', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? Math.min(100, Math.round((window.scrollY / docHeight) * 100)) : 0;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+      document.getElementById('readPercent').textContent = scrolled + '%';
+
+      const sections = ['muc-1', 'muc-2', 'muc-3'];
+      let currentId = sections[0];
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 160) {
+          currentId = id;
+        }
+      }
+      document.querySelectorAll('.toc-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('data-target') === currentId);
+      });
+    });
+  </script>
+</body>
+</html>

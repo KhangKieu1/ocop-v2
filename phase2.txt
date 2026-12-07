@@ -1,0 +1,29 @@
+================================================================================
+KẾ HOẠCH & ĐẶC TẢ TRIỂN KHAI PHASE 2 — CỔNG THÔNG TIN & TẠP CHÍ OCOP VIỆT NAM
+Cập nhật: 2026-11-16
+Phạm vi: Tập trung 100% vào Tính năng Ứng dụng cho Đội Dev (Phần DevOps đã tách riêng sang DEVOPS_BACKLOG.md)
+Tài liệu kỹ thuật chi tiết dành cho Đội Dev: Xem tại PHASE2_SPEC.md
+================================================================================
+
+1. CÔNG CỤ TRA CỨU & DỮ LIỆU TƯƠNG TÁC (INTERACTIVE DATA TOOLS)
+- 1.1. Bản đồ số OCOP tương tác (VietnamInteractiveMapClient.tsx): SVG 34/63 tỉnh thành (đầy đủ Hoàng Sa, Trường Sa), hover tooltip thống kê sao OCOP, click lọc URL ?province=[slug].
+- 1.2. Ma trận Tiêu chuẩn Quốc tế (Collection 'standards'): Đồng bộ CMS, checklist đánh giá sẵn sàng xuất khẩu (Ready Score %), tải biểu mẫu PDF.
+- 1.3. Trình đọc văn bản Chính sách (PdfViewerModal.tsx): Xem PDF trực tiếp trong modal, bộ lọc theo năm, cơ quan ban hành, tình trạng hiệu lực.
+
+2. ĐỊNH DẠNG BÀI TẠP CHÍ SPECIAL LONGFORM / E-MAGAZINE
+- 2.1. Định dạng bài eMagazine (EmagazineDetailView.tsx): Trường layoutType 'EMAGAZINE' và coverStyle 'FULL_BLEED' (Ảnh bìa tràn viền 100vw × 86vh) kết hợp Mục lục tự động neo bên cạnh (Sticky TOC Scrollspy).
+  👉 File demo trực quan: demo-emagazine-fullbleed.html
+
+3. ĐA NGÔN NGỮ HOÀN CHỈNH (VI / EN LOCALIZATION FOR EXPORT)
+- 3.1. Kích hoạt toàn bộ Route Tiếng Anh (/en/*) cho tất cả chuyên mục.
+- 3.2. Hệ thống Từ điển UI tĩnh (src/lib/i18n/dictionaries/{vi,en}.json) cho Header, Footer, Filter bar, Breadcrumb, Pagination.
+- 3.3. Đồng bộ dữ liệu biên tập CMS đa ngôn ngữ (localized: true).
+
+4. TIẾP NHẬN HỒ SƠ & QUY TRÌNH BIÊN TẬP (SUBMISSIONS & WORKFLOW)
+- 4.1. Nâng cấp form gửi bài: Tra cứu tiến độ hồ sơ qua mã Tracking Code / SĐT / Email (/vi/gui-bai-ho-so-ocop/tra-cuu), gửi email thông báo tự động (SMTP / Resend).
+- 4.2. Chuyển đổi 1-Click trong CMS Admin: Nút chuyển nhanh một Submission thành bản nháp Article hoặc Product kèm file đính kèm.
+- 4.3. Tìm kiếm toàn văn tiếng Việt không dấu trên PostgreSQL: Extension unaccent + pg_trgm.
+
+Chi tiết đặc tả kỹ thuật, schema database, lộ trình 3 Sprint và tiêu chí nghiệm thu:
+👉 Xem tệp: PHASE2_SPEC.md
+================================================================================

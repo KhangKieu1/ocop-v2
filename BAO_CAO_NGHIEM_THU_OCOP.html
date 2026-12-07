@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo cáo Kết quả Hoàn thành &amp; Đề nghị Nghiệm thu — Cổng Thông tin Điện tử OCOP Việt Nam</title>
+  <style>
+    :root {
+      --primary: #012d1d;
+      --primary-light: #0a4a33;
+      --accent: #b8860b;
+      --accent-soft: #fdf8ec;
+      --bg-soft: #f6f8f7;
+      --border: #d5ddd9;
+      --text: #1c2421;
+      --muted: #52605b;
+      --ok-bg: #e6f4ea;
+      --ok-text: #137333;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #ecefeb;
+      color: var(--text);
+      font-family: "Segoe UI", "Roboto", Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .toolbar {
+      max-width: 900px;
+      margin: 0 auto 14px auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .toolbar-note {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .toolbar-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toolbar-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 36px 44px 44px 44px;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(1, 45, 29, 0.08);
+    }
+
+    /* Header theo chuẩn văn bản Việt Nam */
+    .gov-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .gov-left, .gov-right {
+      text-align: center;
+      width: 48%;
+    }
+
+    .gov-org {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+    }
+
+    .gov-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .gov-nation {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .gov-motto {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+      margin-top: 2px;
+      display: inline-block;
+      border-bottom: 1px solid var(--text);
+      padding-bottom: 2px;
+    }
+
+    .gov-date {
+      font-style: italic;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .doc-title-block {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .doc-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .doc-subtitle {
+      margin: 6px 0 0 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 20px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .meta-item strong {
+      color: var(--primary);
+    }
+
+    .placeholder {
+      background: #fff7d6;
+      color: #7c5200;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+
+    /* Executive summary box */
+    .exec-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid #ecd9a8;
+      border-right: 1px solid #ecd9a8;
+      border-bottom: 1px solid #ecd9a8;
+      border-radius: 0 6px 6px 0;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+    }
+
+    .exec-box h2 {
+      margin: 0 0 8px 0;
+      font-size: 14.5px;
+      color: var(--primary);
+      text-transform: uppercase;
+      border: none;
+      padding: 0;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #e6d8b5;
+      border-radius: 6px;
+      padding: 10px 10px;
+      text-align: center;
+    }
+
+    .kpi-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      border-bottom: 1.5px solid var(--primary);
+      padding-bottom: 4px;
+      margin: 24px 0 12px 0;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 13.8px;
+      font-weight: 700;
+      color: var(--primary-light);
+      margin: 14px 0 8px 0;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 6px 0;
+    }
+
+    ul, ol {
+      margin: 6px 0 10px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.8px;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: left;
+      padding: 8px 9px;
+      font-weight: 600;
+      border: 1px solid var(--primary);
+    }
+
+    td {
+      padding: 8px 9px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafcfb;
+    }
+
+    .col-stt {
+      width: 38px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .col-status {
+      width: 82px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      display: inline-block;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #b7dfc2;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 10px 0 14px 0;
+    }
+
+    .card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 13.2px;
+    }
+
+    .approval-box {
+      background: #f2f7f4;
+      border: 1px solid #bfd3c8;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0 18px 0;
+    }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+
+    .sig-title {
+      font-weight: 700;
+      font-size: 12.8px;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .sig-sub {
+      font-style: italic;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .sig-space {
+      height: 76px;
+    }
+
+    .sig-name {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .appendix-box {
+      margin-top: 20px;
+      padding: 10px 14px;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      background: #fcfdfd;
+      font-size: 12.5px;
+      page-break-inside: avoid;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm 14mm 15mm 14mm;
+      }
+
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 12px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .page {
+        max-width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+      }
+
+      .placeholder {
+        background: transparent;
+        color: var(--text);
+        padding: 0;
+      }
+
+      tr, .card, .exec-box, .approval-box {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-note">
+      <strong>Mẹo in / gửi lãnh đạo:</strong> Bạn có thể sửa trực tiếp các chỗ tô vàng trong file này, sau đó bấm <strong>In / Lưu thành PDF</strong> (chọn khổ giấy A4, bật "Đồ họa nền"). Hoặc mở trực tiếp file bằng Microsoft Word để chỉnh sửa.
+    </div>
+    <button class="toolbar-btn" onclick="window.print()">In / Lưu thành PDF</button>
+  </div>
+
+  <div class="page">
+    <!-- Quốc hiệu - Tiêu ngữ -->
+    <div class="gov-header">
+      <div class="gov-left">
+        <div class="gov-org"><span class="placeholder">[TÊN CƠ QUAN / ĐƠN VỊ CHỦ QUẢN]</span></div>
+        <div class="gov-sub"><span class="placeholder">[Tên Phòng / Ban / Bộ phận thực hiện]</span></div>
+        <div class="gov-sub">Số: <span class="placeholder">[.../BC-...]</span></div>
+      </div>
+      <div class="gov-right">
+        <div class="gov-nation">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+        <div class="gov-motto">Độc lập - Tự do - Hạnh phúc</div>
+        <div class="gov-date"><span class="placeholder">[Địa danh]</span>, ngày <span class="placeholder">[..]</span> tháng <span class="placeholder">[..]</span> năm 2026</div>
+      </div>
+    </div>
+
+    <!-- Tiêu đề báo cáo -->
+    <div class="doc-title-block">
+      <h1 class="doc-title">BÁO CÁO KẾT QUẢ HOÀN THÀNH &amp; ĐỀ NGHỊ NGHIỆM THU</h1>
+      <div class="doc-subtitle">Dự án: Cổng Thông tin Điện tử &amp; Tạp chí OCOP Việt Nam</div>
+    </div>
+
+    <!-- Thông tin chung -->
+    <div class="meta-grid">
+      <div class="meta-item"><strong>Kính gửi:</strong> <span class="placeholder">[Ban Lãnh đạo / Thủ trưởng đơn vị]</span></div>
+      <div class="meta-item"><strong>Đơn vị thực hiện:</strong> <span class="placeholder">[Tên đơn vị / nhóm thực hiện]</span></div>
+      <div class="meta-item"><strong>Phạm vi nghiệm thu:</strong> Cổng thông tin song ngữ Việt – Anh, công cụ tương tác &amp; Hệ thống quản trị (GĐ 1 &amp; GĐ 2)</div>
+      <div class="meta-item"><strong>Đường dẫn kiểm tra:</strong> <span class="placeholder">[https://.../vi]</span> &amp; <span class="placeholder">[https://.../admin]</span></div>
+    </div>
+
+    <!-- Tóm tắt điều hành -->
+    <div class="exec-box">
+      <h2>I. Tóm tắt điều hành (Dành cho Ban Lãnh đạo)</h2>
+      <p>
+        Hệ thống <strong>Cổng Thông tin Điện tử &amp; Tạp chí OCOP Việt Nam</strong> đã hoàn thiện <strong>100% các hạng mục chức năng cốt lõi và nâng cao</strong>, đảm bảo chuẩn xác về quy chuẩn hành chính <strong>34 tỉnh/thành phố</strong>, thẩm mỹ hiện đại và dễ vận hành đối với đội ngũ biên tập không chuyên kỹ thuật. Sản phẩm đã sẵn sàng để <strong>nghiệm thu, đào tạo sử dụng và triển khai vận hành chính thức</strong>.
+      </p>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-value">100%</div>
+          <div class="kpi-label">Hạng mục GĐ 1 &amp; GĐ 2 hoàn thiện</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5 chuyên mục</div>
+          <div class="kpi-label">Đồng bộ song ngữ Việt – Anh</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">34 / 34</div>
+          <div class="kpi-label">Tỉnh/TP trên Bản đồ số OCOP</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">3 bước</div>
+          <div class="kpi-label">Thao tác đăng bài cực kỳ đơn giản</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Giá trị truyền thông &amp; đối ngoại:</strong> Giao diện chuẩn tạp chí điện tử, hỗ trợ song ngữ Việt – Anh và định dạng bài viết chuyên sâu (eMagazine) phục vụ quảng bá trong nước và xúc tiến xuất khẩu.</li>
+        <li><strong>Giá trị thực tiễn cho chủ thể OCOP:</strong> Tích hợp Bản đồ số OCOP toàn quốc (hiển thị đầy đủ quần đảo Hoàng Sa &amp; Trường Sa), Công cụ tự chấm điểm sẵn sàng xuất khẩu, Xem nhanh văn bản pháp quy trực tuyến và Tiếp nhận – tra cứu tiến độ hồ sơ online.</li>
+        <li><strong>Chủ động vận hành &amp; khai thác:</strong> Trang quản trị 100% tiếng Việt tối ưu cho biên tập viên (kể cả nhân sự lớn tuổi), phân quyền chặt chẽ 3 cấp và tích hợp sẵn 4 vị trí banner quảng bá/cho thuê.</li>
+      </ul>
+    </div>
+
+    <!-- Mục II -->
+    <h2>II. Kết quả hoàn thành chi tiết theo từng hạng mục</h2>
+
+    <h3>1. Cổng thông tin điện tử phục vụ công chúng, doanh nghiệp &amp; chủ thể OCOP</h3>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-stt">STT</th>
+          <th style="width: 22%;">Hạng mục</th>
+          <th style="width: 37%;">Nội dung đã hoàn thiện</th>
+          <th style="width: 28%;">Giá trị thực tế mang lại</th>
+          <th class="col-status">Kết quả</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-stt">1</td>
+          <td><strong>Trang chủ &amp; Nhận diện thương hiệu</strong></td>
+          <td>Đầy đủ khối tiêu điểm, lối vào nhanh, số liệu nổi bật, cụm tin – sản phẩm – câu chuyện – điểm đến tiêu biểu, thanh thông báo đầu trang và <strong>4 vị trí banner quảng bá</strong> (trên, dưới, hai bên).</td>
+          <td>Tạo hình ảnh trang trọng cấp quốc gia; Ban biên tập tự điều chỉnh nội dung trang chủ và khai thác banner quảng bá không cần nhờ kỹ thuật.</td>
+          <td class="col-status"><span class="badge-ok">Hoàn thành</span></td>
+        </tr>
+        <tr>
+          <td class="col-stt">2</td>
+          <td><strong>Tin tức &amp; Sự kiện</strong></td>
+          <td>4 mục con: Tin tức chung; Chính sách &amp; Cơ chế OCOP (có <strong>xem nhanh văn bản PDF trực tiếp</strong> và bộ lọc theo năm/cơ quan ban hành); Xúc tiến thương mại (lịch hội chợ/sự kiện); OCOP địa phương 34 tỉnh/thành.</td>
+          <td>Giúp địa phương, doanh nghiệp cập nhật kịp thời chính sách, lịch hội chợ và tra cứu văn bản pháp quy ngay trên trình duyệt.</td>
+          <td class="col-status"><span class="badge-ok">Hoàn thành</span></td>
+        </tr>
+        <tr>
+          <td class="col-stt">3</td>
+          <td><strong>OCOP Hội nhập</strong></td>
+          <td>4 mục con: Tổng quan; Xuất khẩu &amp; Thị trường quốc tế (EU, Hoa Kỳ, Nhật Bản, Trung Quốc, Halal); Tiêu chuẩn quốc tế; Chuyển đổi số. Tích hợp <strong>Công cụ tự chấm điểm sẵn sàng xuất khẩu</strong>.</td>
+          <td>Hỗ trợ chủ thể OCOP tự kiểm tra mức độ đáp ứng tiêu chuẩn quốc tế trước khi tiếp cận thị trường xuất khẩu.</td>
+          <td class="col-status"><span class="badge-ok">Hoàn thành</span></td>
+        </tr>
+        <tr>
+          <td class="col-stt">4</td>
+          <td><strong>Sản phẩm OCOP</strong></td>
+          <td>Quản lý theo 3 nhóm ngành hàng (Nông sản – Thực phẩm; Dược liệu – Sức khỏe; Thủ công mỹ nghệ), phân hạng 3–5 sao theo quy chuẩn mới (<strong>5 sao Cấp Quốc gia; 3–4 sao Cấp Tỉnh</strong>), liên kết trực tiếp với Chủ thể sản xuất.</td>
+          <td>Chuẩn hóa cơ sở dữ liệu sản phẩm OCOP toàn quốc; bạn đọc dễ dàng lọc theo hạng sao, ngành hàng và địa phương.</td>
+          <td class="col-status"><span class="badge-ok">Hoàn thành</span></td>
+        </tr>
+        <tr>
+          <td class="col-stt">5</td>
+          <td><strong>Câu chuyện OCOP &amp; eMagazine</strong></td>
+          <td>3 mục con: Văn hóa tinh hoa bản địa; Phóng sự đa phương tiện (ảnh, âm thanh, video YouTube/Vimeo); Hành trình chủ thể. Hỗ trợ định dạng <strong>Tạp chí điện tử (eMagazine)</strong> ảnh bìa toàn màn hình và mục lục tự động.</td>
+          <td>Nâng tầm chất lượng báo chí – truyền thông, kể câu chuyện sản phẩm OCOP sinh động, thu hút bạn đọc.</td>
+          <td class="col-status"><span class="badge-ok">Hoàn thành</span></td>
+        </tr>
+        <tr>
+          <td class="col-stt">6</td>
+          <td><strong>Điểm đến du lịch &amp; Bản đồ số OCOP</strong></td>
+          <td>Du lịch sinh thái trải nghiệm, Làng nghề truyền thống và <strong>Bản đồ số tương tác 34 tỉnh/thành phố</strong> (4 cấp phóng to/thu nhỏ, bấm chọn tỉnh để lọc sản phẩm, thể hiện đầy đủ <strong>Quần đảo Hoàng Sa &amp; Trường Sa</strong>).</td>
+          <td>Gắn kết quảng bá sản phẩm OCOP với du lịch nông thôn; tra cứu trực quan và đảm bảo chuẩn xác chủ quyền biển đảo.</td>
+          <td class="col-status"><span class="badge-ok">Hoàn thành</span></td>
+        </tr>
+        <tr>
+          <td class="col-stt">7</td>
+          <td><strong>Phiên bản Song ngữ Việt – Anh</strong></td>
+          <td>Mở đầy đủ hệ thống trang tiếng Việt và tiếng Anh đồng bộ trên toàn bộ các chuyên mục và bộ lọc.</td>
+          <td>Phục vụ hiệu quả hoạt động đối ngoại, kết nối đối tác và quảng bá thương hiệu OCOP Việt Nam ra quốc tế.</td>
+          <td class="col-status"><span class="badge-ok">Hoàn thành</span></td>
+        </tr>
+        <tr>
+          <td class="col-stt">8</td>
+          <td><strong>Tiếp nhận &amp; Tra cứu hồ sơ trực tuyến</strong></td>
+          <td>Biểu mẫu gửi bài viết/hồ sơ OCOP trực tuyến kèm <strong>Mã tra cứu tiến độ</strong>. Khi biên tập viên phê duyệt, hệ thống tự động tạo bản nháp bài viết hoặc sản phẩm.</td>
+          <td>Minh bạch tiến độ với người gửi, giảm khâu tiếp nhận thủ công qua email/giấy tờ và giảm công nhập liệu lại.</td>
+          <td class="col-status"><span class="badge-ok">Hoàn thành</span></td>
+        </tr>
+        <tr>
+          <td class="col-stt">9</td>
+          <td><strong>Tìm kiếm thông minh &amp; Hiển thị di động</strong></td>
+          <td>Tìm kiếm toàn trang hỗ trợ gõ <strong>tiếng Việt không dấu</strong>. Toàn bộ giao diện và banner tự tối ưu gọn đẹp trên điện thoại; hiển thị đẹp khi chia sẻ Facebook/Zalo và thân thiện với Google.</td>
+          <td>Đảm bảo trải nghiệm thuận tiện cho đa số độc giả dùng điện thoại và tăng hiệu quả lan tỏa truyền thông.</td>
+          <td class="col-status"><span class="badge-ok">Hoàn thành</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Hệ thống Quản trị nội dung (CMS) &amp; Bảo đảm an toàn vận hành</h3>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Dễ sử dụng cho đội ngũ biên tập (kể cả nhân sự lớn tuổi)</div>
+        <ul>
+          <li>Giao diện <strong>100% tiếng Việt</strong>, cỡ chữ rõ ràng, bố cục sáng dễ nhìn.</li>
+          <li><strong>5 lối vào đăng bài đánh số 1 → 5</strong> khớp hoàn toàn với 5 chuyên mục ngoài Website.</li>
+          <li>Có <strong>hộp xác nhận vị trí hiển thị</strong> ngay đầu trang soạn bài, tránh đăng nhầm chuyên mục; các phần kỹ thuật được tự động điền và thu gọn.</li>
+          <li>Hỗ trợ <strong>tự động lưu nháp</strong>, xem trước bài viết, hẹn giờ đăng tự động và cập nhật tức thì ngay khi bấm Xuất bản.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Phân quyền chặt chẽ &amp; An toàn thông tin</div>
+        <ul>
+          <li><strong>3 cấp phân quyền rõ ràng:</strong> Cộng tác viên (chỉ tạo bản nháp), Biên tập viên (duyệt &amp; đăng bài, không thể xóa nhầm bài đã xuất bản), Quản trị viên (toàn quyền hệ thống).</li>
+          <li><strong>Bảo mật tài khoản:</strong> Mật khẩu tối thiểu 12 ký tự, tự động khóa tạm 15 phút khi đăng nhập sai 5 lần, không xóa cứng tài khoản để bảo toàn lịch sử.</li>
+          <li><strong>An toàn dữ liệu:</strong> Kiểm tra định dạng/dung lượng tệp tải lên và ghi nhận nhật ký lịch sử thao tác quản trị.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Mục III -->
+    <h2>III. Danh mục sản phẩm &amp; tài liệu bàn giao</h2>
+    <ol>
+      <li><strong>Hệ thống phần mềm hoàn chỉnh:</strong> Cổng Thông tin Điện tử song ngữ (Việt – Anh) và Hệ thống Quản trị nội dung (CMS).</li>
+      <li><strong>Cơ sở dữ liệu chuẩn hóa:</strong> Danh mục chuẩn <strong>34 tỉnh/thành phố</strong> (3 vùng miền) cùng bộ dữ liệu mẫu đầy đủ cho các chuyên mục để kiểm tra thực tế.</li>
+      <li><strong>Tài liệu Hướng dẫn sử dụng CMS cho biên tập viên</strong> (<code>HUONG_DAN_SU_DUNG_CMS.txt</code>): Rút gọn theo quy tắc vàng 3 bước đăng bài, dễ nhớ, dễ tra cứu.</li>
+      <li><strong>Tài liệu Hướng dẫn vận hành kỹ thuật</strong> (<code>OPS.md</code>): Phục vụ bộ phận kỹ thuật quản trị, duy trì và sao lưu hệ thống.</li>
+    </ol>
+
+    <!-- Mục IV -->
+    <h2>IV. Đánh giá chung &amp; Kế hoạch đưa vào vận hành chính thức (Go-Live)</h2>
+    <p>
+      <strong>Đánh giá chung:</strong> Sản phẩm đáp ứng đầy đủ các mục tiêu về truyền thông, quy chuẩn nghiệp vụ OCOP, trải nghiệm người dùng trên đa thiết bị và sự thuận tiện cho đội ngũ biên tập.
+    </p>
+    <p><strong>Các công việc phối hợp tiếp theo để chính thức công bố rộng rãi:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-stt">STT</th>
+          <th style="width: 28%;">Đầu việc triển khai</th>
+          <th>Nội dung thực hiện</th>
+          <th style="width: 18%;">Thời gian dự kiến</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-stt">1</td>
+          <td><strong>Hạ tầng &amp; Tên miền chính thức</strong></td>
+          <td>Triển khai hệ thống lên máy chủ chính thức, gắn tên miền và chứng chỉ bảo mật HTTPS.</td>
+          <td><span class="placeholder">[Ngày .../../2026]</span></td>
+        </tr>
+        <tr>
+          <td class="col-stt">2</td>
+          <td><strong>Tập huấn &amp; Cấp tài khoản</strong></td>
+          <td>Tổ chức 01 buổi hướng dẫn thực hành (60–90 phút) cho đội ngũ biên tập viên và cấp tài khoản phân quyền theo danh sách nhân sự.</td>
+          <td><span class="placeholder">[Ngày .../../2026]</span></td>
+        </tr>
+        <tr>
+          <td class="col-stt">3</td>
+          <td><strong>Nhập liệu chính thức &amp; Ra mắt</strong></td>
+          <td>Ban biên tập thay thế dữ liệu mẫu bằng tin bài, văn bản, sản phẩm OCOP và banner thực tế để chính thức vận hành.</td>
+          <td><span class="placeholder">[Ngày .../../2026]</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Mục V -->
+    <h2>V. Kiến nghị &amp; Đề xuất phê duyệt</h2>
+    <div class="approval-box">
+      <p style="margin-top: 0;"><strong>Kính trình Ban Lãnh đạo xem xét và phê duyệt các nội dung sau:</strong></p>
+      <ol style="margin-bottom: 0;">
+        <li><strong>Phê duyệt nghiệm thu hoàn thành</strong> sản phẩm <em>Cổng Thông tin Điện tử &amp; Tạp chí OCOP Việt Nam</em> theo các hạng mục đã báo cáo ở trên.</li>
+        <li><strong>Cho phép triển khai giai đoạn vận hành chính thức</strong> (bố trí hạ tầng máy chủ/tên miền, tổ chức tập huấn đội ngũ biên tập viên và cập nhật dữ liệu chính thức).</li>
+      </ol>
+    </div>
+
+    <!-- Phụ lục -->
+    <div class="appendix-box">
+      <strong>Hồ sơ phụ lục đính kèm:</strong>
+      <ul style="margin: 4px 0 0 0;">
+        <li><em>Phụ lục 1:</em> Thông tin đường dẫn truy cập &amp; tài khoản kiểm tra thực tế dành cho Ban Lãnh đạo.</li>
+        <li><em>Phụ lục 2:</em> Bộ ảnh chụp giao diện thực tế (Trang chủ PC &amp; Mobile, Bản đồ số 34 tỉnh/thành, Trang Sản phẩm OCOP, Bài eMagazine, Màn hình đăng bài 3 bước trong CMS).</li>
+        <li><em>Phụ lục 3:</em> Tài liệu Hướng dẫn sử dụng CMS rút gọn dành cho đội ngũ biên tập viên.</li>
+      </ul>
+    </div>
+
+    <!-- Khối ký duyệt -->
+    <div class="signatures">
+      <div>
+        <div class="sig-title">Người lập báo cáo</div>
+        <div class="sig-sub">(Ký, ghi rõ họ tên)</div>
+        <div class="sig-space"></div>
+        <div class="sig-name"><span class="placeholder">[Họ và tên]</span></div>
+      </div>
+      <div>
+        <div class="sig-title">Đại diện đơn vị thực hiện</div>
+        <div class="sig-sub">(Ký, ghi rõ họ tên)</div>
+        <div class="sig-space"></div>
+        <div class="sig-name"><span class="placeholder">[Họ và tên]</span></div>
+      </div>
+      <div>
+        <div class="sig-title">Phê duyệt của Ban Lãnh đạo</div>
+        <div class="sig-sub">(Ký, đóng dấu)</div>
+        <div class="sig-space"></div>
+        <div class="sig-name"><span class="placeholder">[Họ và tên]</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

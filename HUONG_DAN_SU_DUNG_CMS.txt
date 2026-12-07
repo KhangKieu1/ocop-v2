@@ -1,0 +1,122 @@
+HUONG DAN SU DUNG CMS CONG THONG TIN OCOP VIET NAM
+(Phien ban rut gon, de nho danh cho doi ngu bien tap 45 - 50+ tuoi)
+
+====================================================================
+QUY TAC VANG 3 BUOC KHI DANG BAI (AP DUNG CHO MOI MUC)
+====================================================================
+
+BUOC 1: Nhin sang COT MENU BEN TRAI (hoac Bang dieu khien giua man hinh), bam dung vao 1 trong 5 muc giong het tren thanh Menu Website:
+  1. Tin tuc & Su kien
+  2. OCOP Hoi nhap
+  3. San pham OCOP
+  4. Cau chuyen OCOP
+  5. Diem den du lich
+
+BUOC 2: Trong trang soan bai:
+  - Nhin HOP MAU XANH LA o tren cung de kiem tra xem bai dang soan se hien o trang nao tren Web.
+  - Bam chon 1 trong cac O MUC CON ngay ben duoi (he thong chi hien dung cac muc con cua phan do, khong bi lan sang phan khac).
+  - Dien 4 thong tin chinh:
+    (1) Tieu de chinh
+    (2) Anh dai dien / Anh san pham
+    (3) Mo ta ngan (1 - 2 cau tom tat)
+    (4) Noi dung chi tiet
+  - Cac o ky thuat nhu Duong dan Slug, SEO, Video... da duoc he thong tu dong dien va thu gon lai, KHONG CAN CHAM VAO.
+
+BUOC 3: Bam nut mau xanh la "Publish changes" (hoac "Save" tai trang Cai dat chung / Duyet ho so) o GOC TREN BEN PHAI man hinh de noi dung hien ngay len Website.
+  - Neu chi bam "Save draft" thi bai moi luu nhap, chua hien ra ngoai Web (co the xoa ban nhap tao nham bat ky luc nao).
+  - Neu muon go tam mot bai da xuat ban khoi Website ma khong xoa: tich vao o "Tam an bai nay khoi trang Web (Luu tru)" o cot ben phai roi bam "Publish changes".
+
+
+====================================================================
+CHI TIET TUNG MUC TREN WEBSITE
+====================================================================
+
+--------------------------------------------------------------------
+MUC 1 TREN WEB: TIN TUC & SU KIEN (/vi/tin-tuc-su-kien)
+--------------------------------------------------------------------
+Cach vao:
+- O cot menu ben trai, bam vao muc so 1: "Tin tuc & Su kien (+ Dang moi)".
+
+Trong trang nay chi hien dung 4 muc con de bam chon:
+1. Tin tuc chung:
+   -> Bai hien tai trang /vi/tin-tuc-su-kien
+2. Chinh sach va co che OCOP:
+   -> Bai hien tai trang /vi/tin-tuc-su-kien/chinh-sach-va-co-che
+3. Xuc tien thuong mai:
+   -> Bai hien tai trang /vi/tin-tuc-su-kien/xuc-tien-thuong-mai
+4. OCOP dia phuong (34 Tinh/Thanh):
+   -> Bai hien tai trang /vi/tin-tuc-su-kien/ocop-dia-phuong (nho chon them Tinh/Thanh o cot ben phai).
+
+Luu y rieng trong Muc 1:
+- Neu muon dang Van ban Phap quy co So hieu (VD: 919/QD-TTg) va file PDF tai ve:
+  Bam nut "Dang Van ban Phap quy (PDF)" tren Bang dieu khien (hoac link goi y mau vang ngay trong muc Chinh sach).
+- Neu muon dang Lich Hoi cho / Su kien co Ngay bat dau - Ngay ket thuc va Dia diem:
+  Bam nut "Dang Lich Su kien / Hoi cho" tren Bang dieu khien (hoac link goi y mau vang ngay trong muc Xuc tien thuong mai).
+
+
+--------------------------------------------------------------------
+MUC 2 TREN WEB: OCOP HOI NHAP (/vi/ocop-hoi-nhap)
+--------------------------------------------------------------------
+Cach vao:
+- O cot menu ben trai, bam vao muc so 2: "OCOP Hoi nhap (+ Dang moi)".
+
+Trong trang nay chi hien dung 4 muc con de bam chon:
+1. Tong quan hoi nhap:
+   -> Bai hien tai trang /vi/ocop-hoi-nhap
+2. Xuat khau va thi truong quoc te:
+   -> Bai hien tai trang /vi/ocop-hoi-nhap/xuat-khau-va-thi-truong-quoc-te
+   (Khi chon muc nay, bam chon them Thi truong xuat khau: EU, Hoa Ky, Nhat Ban, Trung Quoc hoac Halal).
+3. Tieu chuan va chung nhan quoc te:
+   -> Bai hien tai trang /vi/ocop-hoi-nhap/tieu-chuan-va-chung-nhan-quoc-te
+4. Chuyen doi so OCOP:
+   -> Bai hien tai trang /vi/ocop-hoi-nhap/chuyen-doi-so-ocop
+
+
+--------------------------------------------------------------------
+MUC 3 TREN WEB: SAN PHAM OCOP (/vi/san-pham-ocop)
+--------------------------------------------------------------------
+Cach vao:
+- O cot menu ben trai, bam vao muc so 3: "San pham OCOP (+ Dang moi)".
+- Neu la Don vi san xuat moi chua co trong danh sach: them Chu the truoc tai muc "Chu the OCOP".
+
+Cac buoc dien:
+1. Bam chon nhanh Hang sao (3 Sao, 4 Sao hoac 5 Sao) ngay tren dau trang va chon 1 trong 3 Nhom nganh hang:
+   - 1. Nong san va thuc pham (/vi/san-pham-ocop/nong-san-va-thuc-pham)
+   - 2. Duoc lieu va san pham suc khoe (/vi/san-pham-ocop/duoc-lieu-va-san-pham-suc-khoe)
+   - 3. Thu cong my nghe (/vi/san-pham-ocop/thu-cong-my-nghe)
+2. Chon Chu the san xuat (Tinh/Thanh se tu dong lay theo Chu the).
+   (San pham se tu dong hien ca o trang San pham theo sao /vi/san-pham-ocop/san-pham-theo-sao).
+3. Dien Ten san pham, Mo ta ngan, them Anh san pham (anh dau tien tu dong lam anh dai dien chinh) va Cau chuyen chi tiet san pham.
+4. Bam nut "Publish changes" o goc tren ben phai.
+
+
+--------------------------------------------------------------------
+MUC 4 TREN WEB: CAU CHUYEN OCOP (/vi/cau-chuyen-ocop)
+--------------------------------------------------------------------
+Cach vao:
+- O cot menu ben trai, bam vao muc so 4: "Cau chuyen OCOP (+ Dang moi)".
+
+Trong trang nay chi hien dung 3 muc con de bam chon:
+1. Van hoa tinh hoa ban dia:
+   -> Bai hien tai trang /vi/cau-chuyen-ocop/van-hoa-tinh-hoa-ban-dia
+2. Phong su da phuong tien:
+   -> Bai hien tai trang /vi/cau-chuyen-ocop/phong-su-da-phuong-tien
+   (Neu co link Video YouTube, bam mo hop "Thong tin bo sung" o cuoi trang de dan link YouTube).
+3. Hanh trinh chu the OCOP:
+   -> Bai hien tai trang /vi/cau-chuyen-ocop/hanh-trinh-chu-the-ocop
+
+
+--------------------------------------------------------------------
+MUC 5 TREN WEB: DIEM DEN DU LICH (/vi/diem-den-du-lich)
+--------------------------------------------------------------------
+Cach vao:
+- O cot menu ben trai, bam vao muc so 5: "Diem den du lich (+ Dang moi)".
+
+Cac buoc dien:
+1. Bam chon 1 trong 3 loai:
+   - 1. Du lich sinh thai trai nghiem OCOP (/vi/diem-den-du-lich/du-lich-sinh-thai-trai-nghiem-ocop)
+   - 2. Lang nghe truyen thong (/vi/diem-den-du-lich/lang-nghe-truyen-thong)
+   - 3. Diem den & Ban do GIS OCOP chung (/vi/diem-den-du-lich)
+2. Chon Tinh / Thanh pho o cot ben phai.
+3. Dien Tieu de, Anh dai dien, Mo ta ngan va Bai gioi thieu chi tiet.
+4. Bam nut "Publish changes" o goc tren ben phai.

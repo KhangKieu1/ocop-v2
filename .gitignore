@@ -1,0 +1,86 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# testing
+coverage/
+
+# next.js
+.next/
+out/
+build/
+
+# production
+dist/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# local env files
+.env*.local
+.env
+.env.bak
+
+# Word documents (excluded from git)
+*.doc
+*.docx
+*.docm
+*.dot
+*.dotx
+~$*.doc*
+
+# local PostgreSQL binary copy
+PostgreSQL - Copy/
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+
+# turbo
+.turbo
+
+# ide
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+
+#logs
+*.log
+
+# legacy static demo files (migrated to micro-frontends under apps/)
+/404/
+/cau-chuyen-ocop/
+/compare/
+/diem-den-du-lich/
+/fonts/
+/gui-bai-ho-so-ocop/
+/ocop-hoi-nhap/
+/san-pham-ocop/
+/tim-kiem/
+/tin-tuc-su-kien/
+/index.html
+/shared-header.html
+/shared-footer.html
+/interactive-demo.js
+/navigation-active.js
+/server.js
+/start-demo.sh
+/anh_phong_canh.png
+/anh_phong_canh.webp
+/logo.png
+/logo.webp
+
